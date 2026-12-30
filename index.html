@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يوسف عمرو — بوتات ومشاريع بايثون</title>
+<meta name="description" content="مشاريع يوسف عمرو في بايثون: بوتات ديسكورد، عميل سطح مكتب، وبيئة تجارب للذكاء الاصطناعي. القاهرة، مصر.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="يوسف عمرو — بوتات ومشاريع بايثون">
+<meta property="og:description" content="بوتات ديسكورد ومشاريع بايثون. القاهرة، مصر.">
+<meta property="og:image" content="https://youssef-projects.vercel.app/og.png">
+<meta property="og:url" content="https://youssef-projects.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0B;
+    --panel:#121214;
+    --panel2:#17171A;
+    --line:rgba(255,255,255,.09);
+    --line2:rgba(255,255,255,.18);
+    --text:#EDEDEF;
+    --muted:#B3B3BC;
+    --faint:#7E7E88;
+    --accent:#D6F45A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"IBM Plex Sans Arabic","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  .en{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  header{padding:clamp(48px,8vw,92px) 0 clamp(24px,3vw,38px)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;margin-bottom:22px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1{font-size:clamp(38px,7.6vw,68px);line-height:1.08;margin:0 0 20px;font-weight:700;letter-spacing:-.01em}
+  h1 span{
+    display:block;color:var(--faint);font-weight:500;
+    font-size:clamp(13px,2.2vw,16px);letter-spacing:.16em;text-transform:uppercase;
+    margin-top:10px;direction:ltr;text-align:right;
+  }
+  .lede{max-width:600px;margin:0 0 10px;font-size:clamp(15px,2.4vw,17.5px);color:var(--muted)}
+  .lede-en{max-width:600px;margin:0 0 26px;font-size:14px;color:var(--faint);direction:ltr;text-align:right}
+  .contact{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line);border-radius:12px;
+    padding:10px 16px;font-size:14px;color:var(--text);
+    background:var(--panel);transition:.18s border-color,.18s background,.18s transform;
+  }
+  .btn:hover{border-color:var(--line2);background:var(--panel2);transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#101010;border-color:var(--accent);font-weight:600}
+  .btn.primary:hover{background:#e2ff6f;border-color:#e2ff6f}
+  .btn .num{direction:ltr;letter-spacing:.02em}
+
+  section{padding:clamp(24px,3.6vw,40px) 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(20px,3.2vw,26px);margin:0;font-weight:600}
+  .sec-head .en{font-size:12.5px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);min-width:40px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:.2s border-color,.2s transform,.2s box-shadow;
+  }
+  .card:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(0,0,0,.9)}
+  .tile{
+    aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .tile .mono{
+    font-family:"Inter",sans-serif;font-weight:700;letter-spacing:-.02em;
+    font-size:clamp(24px,3.6vw,30px);opacity:.94;text-align:center;line-height:1.15;
+  }
+  .tile .mono small{display:block;font-size:10.5px;letter-spacing:.22em;font-weight:500;opacity:.55;margin-top:9px;text-transform:uppercase}
+  .tile.code{background:radial-gradient(120% 120% at 15% 0%,rgba(214,244,90,.10),transparent 55%),linear-gradient(160deg,#17171A,#0E0E10)}
+  .tile.ai{background:radial-gradient(120% 120% at 20% 0%,rgba(120,110,255,.22),transparent 55%),linear-gradient(160deg,#15141C,#0D0C12)}
+  .tile.desktop{background:radial-gradient(120% 120% at 80% 0%,rgba(160,170,190,.16),transparent 55%),linear-gradient(160deg,#15161A,#0C0D0F)}
+  .tile .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35}
+  .badge{
+    position:absolute;top:12px;left:12px;z-index:2;
+    font-size:11.5px;padding:4px 10px;border-radius:999px;
+    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);color:#DCDCE2;
+    backdrop-filter:blur(6px);
+  }
+  .badge.private{background:rgba(255,255,255,.9);color:#111;border-color:transparent;font-weight:600}
+  .body{padding:17px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .title-row h3{margin:0;font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+  .kind{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .body p{margin:0;font-size:14px;color:var(--muted);line-height:1.75}
+  .body p.en-line{font-size:12.5px;color:var(--faint);direction:ltr;text-align:right;line-height:1.6}
+  .foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+  .go{font-size:13px;color:var(--text);border-bottom:1px solid rgba(214,244,90,.45);padding-bottom:1px;direction:ltr}
+  .go:hover{border-color:var(--accent);color:#fff}
+  .go .arr{color:var(--accent)}
+  .note{font-size:12px;color:var(--faint)}
+
+  footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:30px 0 46px}
+  .foot-row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+  .foot-row p{margin:0;font-size:13px;color:var(--faint)}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+  .foot-links a{font-size:13.5px;color:var(--muted)}
+  .foot-links a:hover{color:#fff}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr;gap:18px}
+    .lede-en{text-align:left}
+    .body p.en-line{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span> متاح لشغل جديد · القاهرة، مصر</div>
+    <h1>يوسف عمرو <span>/ Youssef Amr</span></h1>
+    <p class="lede">بكتب بايثون وأبني بوتات ديسكورد. اللي تحت ده شغلي في بايثون والبوتات، وكل مشروع ليه كود منشور لينكه موجود.</p>
+    <p class="lede-en en">Python developer building Discord bots and small tools — Cairo, Egypt.</p>
+    <div class="contact">
+      <a class="btn primary" href="https://wa.me/201101706205" target="_blank" rel="noopener">واتساب <span class="num">0110 170 6205</span></a>
+      <a class="btn" href="https://github.com/ysfamr1" target="_blank" rel="noopener">GitHub <span class="num">ysfamr1</span></a>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>بوتات</h2><span class="en">Bots</span><span class="rule"></span>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="tile code">
+          <div class="grid-lines"></div>
+          <div class="mono">ATH<span style="color:var(--accent)">R</span> BOT<small>Python · discord.py</small></div>
+        </div>
+        <div class="body">
+          <div class="title-row"><h3>بوت أثر</h3><span class="kind">بوت ديسكورد</span></div>
+          <p>بوت لسيرفر أثر: كروت ترحيب بصورة العضو بالعربي، رتب وأسماء تلقائية، رسائل Embed، رسائل خاصة، وردود تلقائية.</p>
+          <p class="en-line en">Discord bot for the Athr server: Arabic welcome cards, auto roles and nicknames, embeds, DMs and auto replies.</p>
+          <div class="foot"><a class="go" href="https://github.com/ysfamr1/Athr" target="_blank" rel="noopener">github.com/ysfamr1/Athr <span class="arr">↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tile code">
+          <div class="grid-lines"></div>
+          <div class="mono">TASKARA<small>Python · SQLite</small></div>
+        </div>
+        <div class="body">
+          <div class="title-row"><h3>تسكرة — Taskara</h3><span class="kind">بوت ديسكورد</span></div>
+          <p>بوت تيكتات ديسكورد: بانل، فتح وقفل التيكت، وأرشفة على قاعدة بيانات. الكود والاختبارات موجودة، ولسه مش جاهز للإنتاج بشكل كامل.</p>
+          <p class="en-line en">Discord ticket bot with a panel, open/close flow and database archiving. Tested, not fully production-ready yet.</p>
+          <div class="foot"><a class="go" href="https://github.com/ysfamr1/Taskara" target="_blank" rel="noopener">github.com/ysfamr1/Taskara <span class="arr">↗</span></a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>مشاريع بايثون</h2><span class="en">Python projects</span><span class="rule"></span>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="tile desktop">
+          <div class="grid-lines"></div>
+          <span class="badge private">خاص · Private</span>
+          <div class="mono">CORVA DESK<small>Python · Windows</small></div>
+        </div>
+        <div class="body">
+          <div class="title-row"><h3>عميل كورفا للويندوز</h3><span class="kind">تطبيق سطح مكتب</span></div>
+          <p>عميل ويندوز لسيستم كورفا مكتوب بايثون: تسجيل دخول بالإيميل والباسورد، وبيعرض نفس الطلبات اللي على السيستم. الكود مش منشور.</p>
+          <p class="en-line en">Windows desktop client for CORVA, written in Python: email/password sign-in and the same orders as the web system.</p>
+          <div class="foot"><span class="note">الكود مش منشور · no public link</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="tile ai">
+          <div class="grid-lines"></div>
+          <span class="badge private">خاص · Private</span>
+          <div class="mono">ARABIC AI<small>Python · PyTorch · Colab</small></div>
+        </div>
+        <div class="body">
+          <div class="title-row"><h3>بيئة تجارب الذكاء الاصطناعي العربي</h3><span class="kind">مستودع خاص</span></div>
+          <p>بيئة تجارب على Google Colab: بايثون وPyTorch متسطّبين ومُختبَرين، وnotebook بيطبع مواصفات الجهاز وبيشغّل أول عملية على tensor.</p>
+          <p class="en-line en">Colab research environment with Python and PyTorch verified working, plus an environment notebook.</p>
+          <div class="foot"><span class="note">مستودع خاص · private repo</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-row">
+      <div class="foot-links">
+        <a href="https://wa.me/201101706205" target="_blank" rel="noopener">واتساب <span dir="ltr">0110 170 6205</span></a>
+        <a href="https://github.com/ysfamr1" target="_blank" rel="noopener">github.com/ysfamr1</a>
+      </div>
+      <p>آخر تحديث: ديسمبر ٢٠٢٦ · القاهرة، مصر</p>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
